@@ -13,10 +13,9 @@ def conectar():
         )
 
         if conexion.is_connected():
-            print("Conexion con MySQL establecida correctamente.")
+            print("Conexión con SportClub establecida correctamente.")
             return conexion
 
     except Error as error:
-        print("Error de conexion con MySQL:", error)
-
-    return None
+        print("Error al conectar con MySQL:", error)
+        return None
