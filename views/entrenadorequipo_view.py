@@ -1,32 +1,95 @@
-from utils.validators import validar_opcion, validar_texto
+
+from tkinter import ttk
+from views.base_view import BaseView
 
 
-class EntrenadorEquipoView:
+class EntrenadorEquipoView(BaseView):
 
-    def mostrar_menu(self):
-        print("\n========== ENTRENADOR EQUIPO ==========")
-        print("1. Mostrar todos los registros")
-        print("2. Buscar por clave primaria")
-        print("3. Volver al menú principal")
-        return validar_opcion("Seleccione una opción: ", 1, 3)
+    def __init__(self, parent):
+        super().__init__(parent)
 
-    def solicitar_clave(self, claves):
-        return [validar_texto(f"Ingrese {clave}: ") for clave in claves]
+        self.campos = {}
 
-    def mostrar_registros(self, registros):
-        if not registros:
-            print("No hay registros disponibles.")
-            return
+        formulario = ttk.LabelFrame(
+            self,
+            text="Información del entrenador de equipo",
+            padding=10
+        )
+        formulario.pack(fill="x", padx=10, pady=10)
 
-        for registro in registros:
-            print("\n-----------------------------")
-            for campo, valor in registro.items():
-                print(f"{campo}: {valor}")
+        etiquetas = [
+            ("ID Entrenador", "idEntrenador"),
+            ("Nombre del equipo", "nombreEquipo"),
+            ("Categoría", "categoria")
+        ]
 
-    def mostrar_registro(self, registro):
-        if registro is None:
-            print("No se encontró el registro.")
-            return
+        for fila, (texto, clave) in enumerate(etiquetas):
+            ttk.Label(
+                formulario,
+                text=texto
+            ).grid(
+                row=fila,
+                column=0,
+                padx=5,
+                pady=5,
+                sticky="w"
+            )
 
-        for campo, valor in registro.items():
-            print(f"{campo}: {valor}")
+            entrada = ttk.Entry(formulario, width=35)
+            entrada.grid(
+                row=fila,
+                column=1,
+                padx=5,
+                pady=5
+            )
+
+            self.campos[clave] = entrada
+
+        botones = ttk.Frame(self)
+        botones.pack(pady=10)
+
+        self.btn_registrar = ttk.Button(
+            botones,
+            text="Registrar"
+        )
+        self.btn_registrar.pack(side="left", padx=5)
+
+        self.btn_actualizar = ttk.Button(
+            botones,
+            text="Actualizar"
+        )
+        self.btn_actualizar.pack(side="left", padx=5)
+
+        self.btn_eliminar = ttk.Button(
+            botones,
+            text="Eliminar"
+        )
+        self.btn_eliminar.pack(side="left", padx=5)
+
+        self.btn_limpiar = ttk.Button(
+            botones,
+            text="Limpiar"
+        )
+        self.btn_limpiar.pack(side="left", padx=5)
+
+        self.tabla = self.crear_tabla(
+            (
+                "idEntrenadorEquipo",
+                "idEntrenador",
+                "nombreEquipo",
+                "categoria"
+            ),
+            (
+                "ID",
+                "ID Entrenador",
+                "Nombre del equipo",
+                "Categoría"
+            )
+        )
+
+        self.tabla.pack(
+            fill="both",
+            expand=True,
+            padx=10,
+            pady=10
+        )

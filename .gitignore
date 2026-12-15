@@ -1,2 +1,9 @@
 .idea/
 .venv/
+.env
+.env.py
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec

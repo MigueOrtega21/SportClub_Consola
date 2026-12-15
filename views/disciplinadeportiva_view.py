@@ -1,32 +1,121 @@
-from utils.validators import validar_opcion, validar_texto
+
+from tkinter import ttk
+from views.base_view import BaseView
 
 
-class DisciplinaDeportivaView:
+class DisciplinaDeportivaView(BaseView):
 
-    def mostrar_menu(self):
-        print("\n========== DISCIPLINA DEPORTIVA ==========")
-        print("1. Mostrar todos los registros")
-        print("2. Buscar por clave primaria")
-        print("3. Volver al menú principal")
-        return validar_opcion("Seleccione una opción: ", 1, 3)
+    def __init__(self, parent):
+        super().__init__(parent)
 
-    def solicitar_clave(self, claves):
-        return [validar_texto(f"Ingrese {clave}: ") for clave in claves]
+        self.campos = {}
 
-    def mostrar_registros(self, registros):
-        if not registros:
-            print("No hay registros disponibles.")
-            return
+        self.crear_formulario()
+        self.crear_botones()
+        self.crear_tabla_disciplinas()
 
-        for registro in registros:
-            print("\n-----------------------------")
-            for campo, valor in registro.items():
-                print(f"{campo}: {valor}")
+    def crear_formulario(self):
 
-    def mostrar_registro(self, registro):
-        if registro is None:
-            print("No se encontró el registro.")
-            return
+        formulario = ttk.LabelFrame(
+            self,
+            text="Información de la disciplina deportiva",
+            padding=15
+        )
 
-        for campo, valor in registro.items():
-            print(f"{campo}: {valor}")
+        formulario.pack(fill="x", padx=10, pady=10)
+
+        campos = [
+            ("Nombre", "nombre"),
+            ("Descripción", "descripcion")
+        ]
+
+        for fila, (etiqueta, campo) in enumerate(campos):
+
+            ttk.Label(
+                formulario,
+                text=etiqueta
+            ).grid(
+                row=fila,
+                column=0,
+                padx=10,
+                pady=7,
+                sticky="w"
+            )
+
+            entrada = ttk.Entry(
+                formulario,
+                width=40
+            )
+
+            entrada.grid(
+                row=fila,
+                column=1,
+                padx=10,
+                pady=7
+            )
+
+            self.campos[campo] = entrada
+
+    def crear_botones(self):
+
+        contenedor = ttk.Frame(self)
+        contenedor.pack(pady=10)
+
+        self.btn_registrar = ttk.Button(
+            contenedor,
+            text="Registrar"
+        )
+        self.btn_registrar.pack(side="left", padx=5)
+
+        self.btn_actualizar = ttk.Button(
+            contenedor,
+            text="Actualizar"
+        )
+        self.btn_actualizar.pack(side="left", padx=5)
+
+        self.btn_eliminar = ttk.Button(
+            contenedor,
+            text="Eliminar"
+        )
+        self.btn_eliminar.pack(side="left", padx=5)
+
+        self.btn_limpiar = ttk.Button(
+            contenedor,
+            text="Limpiar"
+        )
+        self.btn_limpiar.pack(side="left", padx=5)
+
+    def crear_tabla_disciplinas(self):
+
+        columnas = (
+            "idDisciplina",
+            "nombre",
+            "descripcion"
+        )
+
+        self.tabla = ttk.Treeview(
+            self,
+            columns=columnas,
+            show="headings",
+            height=12
+        )
+
+        for columna in columnas:
+
+            self.tabla.heading(
+                columna,
+                text=columna
+            )
+
+            self.tabla.column(
+                columna,
+                width=200,
+                anchor="center"
+            )
+
+        self.tabla.pack(
+            fill="both",
+            expand=True,
+            padx=10,
+            pady=10
+        )

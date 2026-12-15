@@ -1,48 +1,120 @@
-from utils.validators import validar_opcion, validar_texto
+
+import tkinter as tk
+from tkinter import ttk
+from views.base_view import BaseView
 
 
-class ArbitroView:
+class ArbitroView(BaseView):
 
-    def mostrar_menu(self):
-        print("\n===================================")
-        print("          MODULO ARBITRO")
-        print("===================================")
-        print("1. Mostrar todos los registros")
-        print("2. Buscar registro por clave primaria")
-        print("3. Volver al menu principal")
-        print("===================================")
+    def __init__(self, parent):
+        super().__init__(parent)
 
-        return validar_opcion("Seleccione una opcion: ", 1, 3)
+        self.campos = {}
 
-    def solicitar_clave(self, claves):
-        valores = []
+        self.crear_formulario()
+        self.crear_botones()
+        self.crear_tabla_arbitros()
 
-        for clave in claves:
-            valor = validar_texto(f"Ingrese {clave}: ")
-            valores.append(valor)
+    def crear_formulario(self):
 
-        return valores
+        formulario = ttk.LabelFrame(
+            self,
+            text="Información del árbitro",
+            padding=15
+        )
 
-    def mostrar_registros(self, registros):
-        if not registros:
-            print("\nNo hay registros disponibles.")
-            return
+        formulario.pack(fill="x", padx=10, pady=10)
 
-        print("\n========== REGISTROS ==========")
+        campos = [
+            ("Nombre", "nombre"),
+            ("Apellido", "apellido"),
+            ("Documento", "documento"),
+            ("Teléfono", "telefono"),
+            ("Correo", "correo")
+        ]
 
-        for registro in registros:
-            for campo, valor in registro.items():
-                print(f"{campo}: {valor}")
-            print("--------------------------------")
+        for fila, (etiqueta, campo) in enumerate(campos):
 
-    def mostrar_registro(self, registro):
-        if registro is None:
-            print("\nNo se encontró ningún registro.")
-            return
+            ttk.Label(
+                formulario,
+                text=etiqueta
+            ).grid(row=fila, column=0, padx=10, pady=7, sticky="w")
 
-        print("\n========== REGISTRO ==========")
+            entrada = ttk.Entry(
+                formulario,
+                width=35
+            )
 
-        for campo, valor in registro.items():
-            print(f"{campo}: {valor}")
+            entrada.grid(
+                row=fila,
+                column=1,
+                padx=10,
+                pady=7
+            )
 
-        print("==============================")
+            self.campos[campo] = entrada
+
+    def crear_botones(self):
+
+        contenedor = ttk.Frame(self)
+        contenedor.pack(pady=10)
+
+        self.btn_registrar = ttk.Button(
+            contenedor,
+            text="Registrar"
+        )
+        self.btn_registrar.pack(side="left", padx=5)
+
+        self.btn_actualizar = ttk.Button(
+            contenedor,
+            text="Actualizar"
+        )
+        self.btn_actualizar.pack(side="left", padx=5)
+
+        self.btn_eliminar = ttk.Button(
+            contenedor,
+            text="Eliminar"
+        )
+        self.btn_eliminar.pack(side="left", padx=5)
+
+        self.btn_limpiar = ttk.Button(
+            contenedor,
+            text="Limpiar"
+        )
+        self.btn_limpiar.pack(side="left", padx=5)
+
+    def crear_tabla_arbitros(self):
+
+        columnas = (
+            "idArbitro",
+            "nombre",
+            "apellido",
+            "documento",
+            "telefono",
+            "correo"
+        )
+
+        self.tabla = ttk.Treeview(
+            self,
+            columns=columnas,
+            show="headings",
+            height=12
+        )
+
+        for columna in columnas:
+            self.tabla.heading(
+                columna,
+                text=columna
+            )
+            self.tabla.column(
+                columna,
+                width=140,
+                anchor="center"
+            )
+
+        self.tabla.pack(
+            fill="both",
+            expand=True,
+            padx=10,
+            pady=10
+        )
