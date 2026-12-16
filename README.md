@@ -1,9 +1,9 @@
 # SportClub – Sistema de Gestión Deportiva
 
 ## Descripción
-SportClub es una aplicación de escritorio desarrollada en Python, utilizando el patrón de arquitectura MVC (Modelo-Vista-Controlador), Tkinter y MySQL.
+SportClub es una aplicación de escritorio desarrollada en Python mediante el patrón de arquitectura MVC (Modelo-Vista-Controlador), utilizando Tkinter y MySQL.
 
-Permite gestionar la información y las operaciones del sistema deportivo.
+Permite gestionar información deportiva, usuarios, entrenamientos y operaciones del sistema.
 
 ## Tecnologías utilizadas
 - Python
@@ -15,13 +15,12 @@ Permite gestionar la información y las operaciones del sistema deportivo.
 - ReportLab
 
 ## Requisitos
-- Python 3 instalado.
-- XAMPP instalado.
+- Python 3.
+- XAMPP.
 - Servidor MySQL activo.
-- PyCharm o un editor compatible.
+- Dependencias instaladas.
 
 ## Instalación
-
 1. Descargar o clonar el repositorio.
 2. Abrir el proyecto en PyCharm.
 3. Instalar las dependencias:
@@ -30,29 +29,30 @@ Permite gestionar la información y las operaciones del sistema deportivo.
 pip install -r requirements.txt
 ```
 
-4. Iniciar Apache y MySQL desde XAMPP.
+4. Iniciar MySQL desde XAMPP.
 5. Abrir phpMyAdmin.
-6. Importar el archivo `sql/sportclub.sql`.
-7. Configurar las credenciales de conexión en el archivo `.env`.
+6. Importar `sql/sportclub.sql`.
+7. Configurar las credenciales de conexión según la configuración del proyecto.
 
 ## Ejecución
-
-Ejecutar el archivo principal del proyecto desde PyCharm.
+Ejecutar el archivo `app.py` desde la carpeta principal del proyecto.
 
 ## Estructura del proyecto
-
-- `models/`: acceso y gestión de datos.
+- `models/`: gestión y acceso a datos.
 - `views/`: interfaces gráficas.
 - `controllers/`: lógica de control.
-- `utils/`: utilidades y generación de reportes.
-- `sql/`: scripts de la base de datos.
-- `requirements.txt`: dependencias del proyecto.
+- `utils/`: utilidades y seguridad.
+- `sql/`: scripts de base de datos.
+- `ejemplos/`: reportes de ejemplo.
+- `requirements.txt`: dependencias.
 
 ## Seguridad
+- Autenticación de usuarios.
+- Contraseñas protegidas mediante PBKDF2-HMAC-SHA256.
+- Manejo de roles: administrador y operador.
+- Credenciales de conexión configuradas fuera del código fuente.
 
-El proyecto utiliza mecanismos de autenticación y gestión de usuarios. Las credenciales de conexión se configuran mediante variables de entorno.
-
-**Importante:** No subir archivos `.env` ni contraseñas al repositorio.
+**Importante:** No publicar archivos `.env`, contraseñas ni datos sensibles.
 
 ## Autor
 Proyecto académico SportClub.
