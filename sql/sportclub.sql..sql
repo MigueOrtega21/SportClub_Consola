@@ -2801,8 +2801,10 @@ CREATE TABLE `usuarios` (
 -- Volcado de datos para la tabla `usuarios`
 --
 
-INSERT INTO `usuarios` (`idUsuario`, `nombreUsuario`, `contrasenaHash`, `sal`, `rol`) VALUES
-(1, 'MigueOrtega', 'e6c77f4ec076d0d299995a15f5ee9b4bcd66a7ba7c6048c38d148581b2703ce2d45c20f244e37e1ef7d22fe59a48ded82b24626237116a6e8eaca9ecede6d456', 'b7bffacaf673d152f1c3e3eb7f166593', 'administrador');
+INSERT INTO `usuarios`
+(`idUsuario`, `nombreUsuario`, `contrasenaHash`, `sal`, `rol`) VALUES
+(1, 'MigueOrtega', 'e6c77f4ec076d0d299995a15f5ee9b4bcd66a7ba7c6048c38d148581b2703ce2d45c20f244e37e1ef7d22fe59a48ded6d456', 'b7bffacaf673d152f1c3e3eb7f166593', 'administrador'),
+(2, 'Operador', '01e79ef245dcbb3a114450f168481c129e8d9070a10160d5ac9cb5700d886367', '83280f1fe64220fecd09db3b946c7feb', 'operador');
 
 --
 -- Índices para tablas volcadas
